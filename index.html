@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💌</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="intro"><div class="intro-heart">💗</div></div>
+<div class="bg-photo"></div>
+<div class="bg-overlay"></div>
+<div class="hearts" id="hearts"></div>
+
+<nav class="nav">
+  <div class="lang-switch">
+    <button data-lang="bn" class="active">বাংলা</button>
+    <button data-lang="en">English</button>
+    <button data-lang="hi">हिन्दी</button>
+  </div>
+  <div class="nav-links">
+    <a href="index.html" data-i18n="nav_home">Home</a>
+    <a href="pages.html" data-i18n="nav_pages">Pages</a>
+    <a href="memory.html" data-i18n="nav_memory">Memories</a>
+    <a href="imagine.html" data-i18n="nav_imagine">Imagine</a>
+  </div>
+</nav>
+
+<main class="stage">
+  <section class="card home-card">
+    <div class="eyebrow" data-i18n="eyebrow">A little confession</div>
+    <h1 class="title">
+      <span class="grad" data-i18n="title1">Tor kache</span><br>
+      <span class="grad" data-i18n="title2">ekta kotha chilo...</span>
+    </h1>
+    <p class="letter" id="letter"></p>
+    <p class="signature" id="signature" data-i18n="signature">— tor kache ekjon</p>
+
+    <div class="heartbeat-wrap">
+      <div class="heartbeat" id="heartbeat">💗</div>
+      <p class="heartbeat-text" data-i18n="heartbeat_text">আমার হৃদয় তোর জন্য ধুকছে</p>
+    </div>
+
+    <div class="activity">
+      <h2 data-i18n="first_title">আমাদের গল্পের প্রথম পাতা</h2>
+      <p data-i18n="first_sub">যে মুহূর্তগুলো সবকিছু বদলে দিয়েছিল</p>
+      <div class="first-grid">
+        <button class="first-card" data-first="meet"><span class="first-icon">👀</span><span class="first-label" data-i18n="first_meet">প্রথম দেখা</span></button>
+        <button class="first-card" data-first="talk"><span class="first-icon">💬</span><span class="first-label" data-i18n="first_talk">প্রথম কথা</span></button>
+        <button class="first-card" data-first="smile"><span class="first-icon">😊</span><span class="first-label" data-i18n="first_smile">প্রথম হাসি</span></button>
+        <button class="first-card" data-first="feel"><span class="first-icon">💗</span><span class="first-label" data-i18n="first_feel">প্রথম অনুভূতি</span></button>
+      </div>
+      <p class="reason-output" id="firstOutput"></p>
+    </div>
+
+    <div class="activity">
+      <h2 data-i18n="quote_title">আমার পক্ষ থেকে একটি কথা</h2>
+      <p data-i18n="quote_sub">প্রতিবার ক্লিক করলে নতুন একটি কথা</p>
+      <button class="btn btn-ghost" id="quoteBtn" data-i18n="quote_btn">💌 একটি কথা দেখো</button>
+      <p class="reason-output" id="quoteOutput"></p>
+    </div>
+
+    <div class="activity">
+      <h2 data-i18n="quiz_title">আমাকে চেনো?</h2>
+      <p data-i18n="quiz_sub">ছোট্ট একটি কুইজ — দেখি কতটা চেনো</p>
+      <div class="quiz" id="quiz">
+        <p class="quiz-q" id="quizQuestion"></p>
+        <div class="quiz-options" id="quizOptions"></div>
+        <p class="quiz-result" id="quizResult"></p>
+      </div>
+    </div>
+
+    <div class="activity">
+      <h2 data-i18n="star_title">তোর জন্য একটি তারা</h2>
+      <p data-i18n="star_sub">ক্লিক করো, তারা জ্বলে উঠবে</p>
+      <div class="star-wrap"><button class="star-btn" id="starBtn">★</button></div>
+      <p class="reason-output" id="starOutput"></p>
+    </div>
+
+    <a href="answer.html" class="btn btn-primary" data-i18n="cta">আমাকে উত্তর দে 💌</a>
+
+    <div class="share-row">
+      <button class="btn btn-ghost" id="shareWa" data-i18n="share_wa">📲 WhatsApp-এ পাঠাও</button>
+      <button class="btn btn-ghost" id="shareCopy" data-i18n="share_copy">🔗 লিংক কপি করো</button>
+    </div>
+  </section>
+</main>
+
+<script src="script.js"></script>
+<script>
+const homeTranslations = {
+  bn: {
+    nav_home:'হোম', nav_pages:'পৃষ্ঠাসমূহ', nav_memory:'স্মৃতি', nav_imagine:'কল্পনা',
+    eyebrow:'একটু স্বীকারোক্তি', title1:'তোর কাছে', title2:'একটা কথা ছিল...',
+    signature:'— তোর কাছে একজন', heartbeat_text:'আমার হৃদয় তোর জন্য ধুকছে',
+    first_title:'আমাদের গল্পের প্রথম পাতা', first_sub:'যে মুহূর্তগুলো সবকিছু বদলে দিয়েছিল',
+    first_meet:'প্রথম দেখা', first_talk:'প্রথম কথা', first_smile:'প্রথম হাসি', first_feel:'প্রথম অনুভূতি',
+    first_texts:{
+      meet:'সেদিন আকাশটা খুব সুন্দর ছিল, আর তুই ছিলি আরও সুন্দর।',
+      talk:'প্রথম কথা হয়েছিল রাত ২টায় — তারপর আর ঘুম আসেনি।',
+      smile:'তোর সেই হাসিটা আজও চোখের সামনে ভাসে।',
+      feel:'সেদিন বুঝেছিলাম, এই মনে একটা জায়গা তুই নিয়ে নিয়েছিস।'
+    },
+    quote_title:'আমার পক্ষ থেকে একটি কথা', quote_sub:'প্রতিবার ক্লিক করলে নতুন একটি কথা',
+    quote_btn:'💌 একটি কথা দেখো',
+    quote_list:['তুই আমার জীবনের সবচেয়ে সুন্দর ভুল।','তোর হাসিটা দেখলেই মন ভালো হয়ে যায়।','তুই আমার প্রিয় গল্পের সবচেয়ে সুন্দর পাতাটা।','তোর নাম শুনলেই একটু হাসি চলে আসে।','তুই আমার সবচেয়ে প্রিয় অভ্যাস হয়ে গেছিস।'],
+    quiz_title:'আমাকে চেনো?', quiz_sub:'ছোট্ট একটি কুইজ — দেখি কতটা চেনো',
+    quiz_q1:'আমার সবচেয়ে প্রিয় সময় কোনটা?', quiz_o1:['রাত জুড়ে তোর সাথে কথা বলা','সকালে তোর মেসেজ','তোর হাসি দেখা'],
+    quiz_q2:'আমি তোকে প্রথম কবে ভালোবাসতে শুরু করি?', quiz_o2:['প্রথম কথা থেকেই','তোর প্রথম হাসি থেকে','জানি না, হঠাৎ করেই'],
+    quiz_q3:'তোর কোন জিনিসটা আমার সবচেয়ে প্রিয়?', quiz_o3:['তোর হাসি','তোর চোখ','তোর কথা'],
+    quiz_right:'ঠিক আছে! তুই আমাকে চেনিস 💗', quiz_wrong:'ভুল হলেও ঠিক আছে — তুই তো আছিস 🥺',
+    star_title:'তোর জন্য একটি তারা', star_sub:'ক্লিক করো, তারা জ্বলে উঠবে', star_output:'এই তারাটা তোর নামে জ্বলে উঠল ✨',
+    cta:'আমাকে উত্তর দে 💌', share_wa:'📲 WhatsApp-এ পাঠাও', share_copy:'🔗 লিংক কপি করো'
+  },
+  en: {
+    nav_home:'Home', nav_pages:'Pages', nav_memory:'Memories', nav_imagine:'Imagine',
+    eyebrow:'A little confession', title1:'To you', title2:'I have something to say...',
+    signature:'— someone who cares', heartbeat_text:'My heart beats for you',
+    first_title:'The first page of our story', first_sub:'The moments that changed everything',
+    first_meet:'First meeting', first_talk:'First talk', first_smile:'First smile', first_feel:'First feeling',
+    first_texts:{
+      meet:'The sky was beautiful that day, and you even more.',
+      talk:'Our first talk was at 2 AM — and then no sleep.',
+      smile:'I still see that smile in front of my eyes.',
+      feel:'That day I knew you had taken a place in my heart.'
+    },
+    quote_title:'A word from me', quote_sub:'A new line every time you click', quote_btn:'💌 See a line',
+    quote_list:["You're the most beautiful mistake of my life.",'One look at your smile and my day gets better.',"You're the prettiest page of my favourite story.",'Hearing your name makes me smile a little.',"You've become my favourite habit."],
+    quiz_title:'Do you know me?', quiz_sub:"A tiny quiz — let's see",
+    quiz_q1:'What is my favourite time?', quiz_o1:['Talking to you all night','Your morning message','Seeing your smile'],
+    quiz_q2:'When did I first start loving you?', quiz_o2:['From the first talk','From your first smile',"I don't know, it just happened"],
+    quiz_q3:'Which thing of yours is my favourite?', quiz_o3:['Your smile','Your eyes','Your voice'],
+    quiz_right:'Correct! You know me 💗', quiz_wrong:"Wrong, but it's okay — you are here 🥺",
+    star_title:'A star for you', star_sub:'Click and it will glow', star_output:'This star now glows for you ✨',
+    cta:'Give me your answer 💌', share_wa:'📲 Share on WhatsApp', share_copy:'🔗 Copy link'
+  },
+  hi: {
+    nav_home:'होम', nav_pages:'पेज', nav_memory:'यादें', nav_imagine:'कल्पना',
+    eyebrow:'एक छोटी सी स्वीकारोक्ति', title1:'तुमसे', title2:'एक बात कहनी थी...',
+    signature:'— तुम्हारा कोई', heartbeat_text:'मेरा दिल तुम्हारे लिए धड़कता है',
+    first_title:'हमारी कहानी का पहला पन्ना', first_sub:'वे पल जिन्होंने सब कुछ बदल दिया',
+    first_meet:'पहली मुलाकात', first_talk:'पहली बात', first_smile:'पहली मुस्कान', first_feel:'पहली भावना',
+    first_texts:{
+      meet:'उस दिन आकाश सुंदर था, और तुम उससे भी सुंदर।',
+      talk:'पहली बात रात 2 बजे हुई — फिर नींद नहीं आई।',
+      smile:'वह मुस्कान आज भी आँखों के सामने है।',
+      feel:'उस दिन समझ गया, दिल में एक जगह तुमने ले ली है।'
+    },
+    quote_title:'मेरी तरफ से एक बात', quote_sub:'हर क्लिक पर एक नई बात', quote_btn:'💌 एक बात देखो',
+    quote_list:['तुम मेरी ज़िंदगी की सबसे सुंदर गलती हो।','तुम्हारी मुस्कान देखते ही दिन अच्छा हो जाता है।','तुम मेरी पसंदीदा कहानी का सबसे सुंदर पन्ना हो।','तुम्हारा नाम सुनते ही थोड़ी सी मुस्कान आ जाती है।','तुम मेरी सबसे प्यारी आदत बन गई हो।'],
+    quiz_title:'क्या तुम मुझे जानती हो?', quiz_sub:'एक छोटी सी क्विज़ — देखते हैं',
+    quiz_q1:'मेरा पसंदीदा समय कौन सा है?', quiz_o1:['रात भर तुमसे बात करना','सुबह तुम्हारा संदेश','तुम्हारी मुस्कान देखना'],
+    quiz_q2:'मैंने तुम्हें पहली बार कब प्यार करना शुरू किया?', quiz_o2:['पहली बात से ही','तुम्हारी पहली मुस्कान से','पता नहीं, अचानक हो गया'],
+    quiz_q3:'तुम्हारी कौन सी चीज़ मुझे सबसे प्यारी है?', quiz_o3:['तुम्हारी मुस्कान','तुम्हारी आँखें','तुम्हारी आवाज़'],
+    quiz_right:'सही! तुम मुझे जानती हो 💗', quiz_wrong:'गलत, पर कोई बात नहीं — तुम तो हो 🥺',
+    star_title:'तुम्हारे लिए एक तारा', star_sub:'क्लिक करो, तारा जगमगाएगा', star_output:'यह तारा अब तुम्हारे नाम से जगमगाता है ✨',
+    cta:'मुझे अपना जवाब दो 💌', share_wa:'📲 WhatsApp पर भेजो', share_copy:'🔗 लिंक कॉपी करो'
+  }
+};
+
+let currentLang = 'bn';
+function applyHomeLang(lang){
+  currentLang = lang;
+  const t = homeTranslations[lang] || homeTranslations.bn;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n; if(t[k]) el.textContent=t[k];});
+  renderQuiz();
+}
+
+const lines = {
+  bn:['রাত জুড়ে তোর কথা ভেবে ঘুম আসে না।','তোর হাসি, তোর চোখ — সব কিছু মনে পড়ে।','আমি জানি না তুই কি বুঝবি, কিন্তু...','আমি তোর প্রেমে পড়েছি। 🫶'],
+  en:['I think of you all night and cannot sleep.','Your smile, your eyes — everything reminds me of you.',"I don't know if you'll understand, but...",'I have fallen for you. 🫶'],
+  hi:['रात भर तुम्हारे बारे में सोचता हूँ, नींद नहीं आती।','तुम्हारी हँसी, तुम्हारी आँखें — सब कुछ याद आता है।','मुझे नहीं पता तुम समझोगे या नहीं, लेकिन...','मैं तुमसे प्यार करने लगा हूँ। 🫶']
+};
+let typingTimeout = null;
+function typeText(lang){
+  const el = document.getElementById('letter');
+  if(!el) return;
+  if(typingTimeout){clearTimeout(typingTimeout);typingTimeout=null;}
+  el.innerHTML='';
+  const arr = lines[lang]||lines.bn; let i=0,j=0;
+  const cursor=document.createElement('span'); cursor.className='cursor'; el.appendChild(cursor);
+  function tick(){
+    if(i>=arr.length){cursor.remove();return;}
+    if(j<arr[i].length){cursor.insertAdjacentText('beforebegin',arr[i][j]);j++;typingTimeout=setTimeout(tick,40);}
+    else{cursor.insertAdjacentText('beforebegin','\n');i++;j=0;typingTimeout=setTimeout(tick,300);}
+  }
+  tick();
+}
+
+document.querySelectorAll('[data-lang]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('[data-lang]').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    currentLang=btn.dataset.lang;
+    applyHomeLang(currentLang);
+    typeText(currentLang);
+  });
+});
+
+const firstCards=document.querySelectorAll('.first-card');
+const firstOutput=document.getElementById('firstOutput');
+firstCards.forEach(card=>{
+  card.addEventListener('click',()=>{
+    const key=card.dataset.first;
+    const t=homeTranslations[currentLang]||homeTranslations.bn;
+    const text=t.first_texts&&t.first_texts[key];
+    if(!text)return;
+    firstCards.forEach(c=>c.classList.remove('active'));
+    card.classList.add('active');
+    firstOutput.textContent=text;
+    firstOutput.classList.add('show');
+  });
+});
+
+document.getElementById('quoteBtn').addEventListener('click',()=>{
+  const arr=homeTranslations[currentLang].quote_list;
+  const out=document.getElementById('quoteOutput');
+  out.textContent=arr[Math.floor(Math.random()*arr.length)];
+  out.classList.add('show');
+});
+
+let quizIndex=0,quizScore=0;
+function renderQuiz(){quizIndex=0;quizScore=0;renderQuizQuestion();}
+function renderQuizQuestion(){
+  const t=homeTranslations[currentLang];
+  const qEl=document.getElementById('quizQuestion');
+  const optEl=document.getElementById('quizOptions');
+  const resEl=document.getElementById('quizResult');
+  resEl.textContent='';resEl.classList.remove('show');optEl.innerHTML='';
+  if(quizIndex>=3){
+    resEl.textContent=quizScore>=2?t.quiz_right:t.quiz_wrong;
+    resEl.classList.add('show');
+    const restart=document.createElement('button');
+    restart.className='btn btn-ghost';
+    restart.textContent=currentLang==='bn'?'আবার খেলো':currentLang==='hi'?'फिर खेलो':'Play again';
+    restart.addEventListener('click',renderQuiz);
+    optEl.appendChild(restart);
+    return;
+  }
+  const qKey='quiz_q'+(quizIndex+1), oKey='quiz_o'+(quizIndex+1);
+  qEl.textContent=t[qKey];
+  t[oKey].forEach((optText,idx)=>{
+    const btn=document.createElement('button');
+    btn.className='quiz-opt'; btn.textContent=optText;
+    btn.addEventListener('click',()=>{if(idx===0)quizScore++;quizIndex++;renderQuizQuestion();});
+    optEl.appendChild(btn);
+  });
+}
+
+document.getElementById('starBtn').addEventListener('click',()=>{
+  document.getElementById('starBtn').classList.add('lit');
+  const out=document.getElementById('starOutput');
+  out.textContent=homeTranslations[currentLang].star_output;
+  out.classList.add('show');
+});
+
+document.getElementById('shareWa').addEventListener('click',()=>{
+  const text=encodeURIComponent('তোর জন্য একটা ছোট্ট সারপ্রাইজ আছে 💌 '+location.href);
+  window.open('https://wa.me/?text='+text,'_blank');
+});
+document.getElementById('shareCopy').addEventListener('click',()=>{
+  navigator.clipboard.writeText(location.href).then(()=>alert('লিংক কপি হয়েছে! 💗')).catch(()=>prompt('লিংক কপি করুন:',location.href));
+});
+
+const heartsBox=document.getElementById('hearts');
+const emojis=['💗','💖','💘','💞','🩷','❤️','✨'];
+for(let i=0;i<16;i++){
+  const h=document.createElement('div');
+  h.className='heart'; h.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+  h.style.left=Math.random()*100+'%';
+  h.style.fontSize=(0.9+Math.random()*1.3)+'rem';
+  h.style.animationDuration=(9+Math.random()*10)+'s';
+  h.style.animationDelay=(Math.random()*12)+'s';
+  heartsBox.appendChild(h);
+}
+
+document.addEventListener('mousemove',(e)=>{
+  if(window.innerWidth<768)return;
+  const heart=document.createElement('div');
+  heart.textContent='💗';
+  heart.style.position='fixed'; heart.style.left=e.clientX+'px'; heart.style.top=e.clientY+'px';
+  heart.style.pointerEvents='none'; heart.style.fontSize='14px'; heart.style.zIndex='9999';
+  heart.style.transition='all 0.8s ease';
+  document.body.appendChild(heart);
+  requestAnimationFrame(()=>{heart.style.transform='translateY(-20px) scale(0.3)';heart.style.opacity='0';});
+  setTimeout(()=>heart.remove(),800);
+});
+
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('visible');});
+},{threshold:0.15});
+document.querySelectorAll('.activity, .first-card, .quiz-opt').forEach(el=>{
+  el.classList.add('reveal'); observer.observe(el);
+});
+
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    const intro=document.getElementById('intro');
+    if(intro){intro.style.opacity='0';setTimeout(()=>intro.remove(),800);}
+  },1500);
+});
+
+document.addEventListener('DOMContentLoaded',()=>{applyHomeLang('bn');typeText('bn');});
+</script>
+</body>
+</html>

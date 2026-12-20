@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memories 💫</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-photo"></div>
+<div class="bg-overlay"></div>
+<div class="hearts" id="hearts"></div>
+
+<nav class="nav">
+  <div class="lang-switch">
+    <button data-lang="bn" class="active">বাংলা</button>
+    <button data-lang="en">English</button>
+    <button data-lang="hi">हिन्दी</button>
+  </div>
+  <div class="nav-links">
+    <a href="index.html" data-i18n="nav_home">Home</a>
+    <a href="pages.html" data-i18n="nav_pages">Pages</a>
+    <a href="memory.html" data-i18n="nav_memory">Memories</a>
+    <a href="imagine.html" data-i18n="nav_imagine">Imagine</a>
+  </div>
+</nav>
+
+<main class="stage">
+  <section class="card memory-card">
+    <div class="eyebrow" data-i18n="memory_eyebrow">Our little universe</div>
+    <h1 class="title"><span class="grad" data-i18n="memory_title">ছোট ছোট মুহূর্ত</span></h1>
+    <p class="letter memory-sub" data-i18n="memory_sub">যে মুহূর্তগুলো আমাকে তোর প্রেমে ফেলেছে।</p>
+
+    <div class="timeline" id="timeline">
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-content">
+        <span class="tl-date" data-i18n="tl1_date">প্রথম দিন</span>
+        <p data-i18n="tl1_text">যেদিন প্রথম তোর সাথে কথা হয়েছিল — সেদিন থেকে সব বদলে গেছে।</p>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-content">
+        <span class="tl-date" data-i18n="tl2_date">প্রথম হাসি</span>
+        <p data-i18n="tl2_text">তোর প্রথম মেসেজে যে হাসিটা এসেছিল, সেটা আজও মনে আছে।</p>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-content">
+        <span class="tl-date" data-i18n="tl3_date">রাত জাগা</span>
+        <p data-i18n="tl3_text">রাত জুড়ে তোর সাথে কথা বলা, ভোর হওয়ার কথা ভুলে যাওয়া।</p>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-content">
+        <span class="tl-date" data-i18n="tl4_date">আজ</span>
+        <p data-i18n="tl4_text">আজ, যখন তোকে ভালোবাসি — আর লুকানোর কিছু নেই।</p>
+      </div></div>
+    </div>
+
+    <div class="memory-grid">
+      <div class="memory-item"><div class="memory-icon">🌙</div><p data-i18n="mem1">রাত জুড়ে তোর সাথে কথা বলা — ঘুমের কথা ভুলে যাওয়া।</p><span class="memory-tag" data-i18n="tag_night">রাত</span></div>
+      <div class="memory-item"><div class="memory-icon">☀️</div><p data-i18n="mem2">সকালে তোর প্রথম মেসেজটা দেখে দিন শুরু করা।</p><span class="memory-tag" data-i18n="tag_morning">সকাল</span></div>
+      <div class="memory-item"><div class="memory-icon">🎶</div><p data-i18n="mem3">তোর প্রিয় গানগুলো শুনতে শুনতে তোকে মনে পড়া।</p><span class="memory-tag" data-i18n="tag_song">গান</span></div>
+      <div class="memory-item"><div class="memory-icon">😊</div><p data-i18n="mem4">তোর হাসিটা দেখার জন্য সারাদিন অপেক্ষা করা।</p><span class="memory-tag" data-i18n="tag_smile">হাসি</span></div>
+    </div>
+
+    <div class="random-memory">
+      <button class="btn btn-ghost" id="randomBtn" data-i18n="random_btn">💫 একটি স্মৃতি মনে করো</button>
+      <div class="random-output" id="randomOutput"></div>
+    </div>
+
+    <a href="answer.html" class="btn btn-primary" data-i18n="cta">আমাকে উত্তর দে 💌</a>
+  </section>
+</main>
+
+<script src="script.js"></script>
+<script>
+const memTranslations = {
+  bn: {
+    memory_eyebrow:'আমাদের ছোট্ট দুনিয়া', memory_title:'ছোট ছোট মুহূর্ত', memory_sub:'যে মুহূর্তগুলো আমাকে তোর প্রেমে ফেলেছে।',
+    tl1_date:'প্রথম দিন', tl1_text:'যেদিন প্রথম তোর সাথে কথা হয়েছিল — সেদিন থেকে সব বদলে গেছে।',
+    tl2_date:'প্রথম হাসি', tl2_text:'তোর প্রথম মেসেজে যে হাসিটা এসেছিল, সেটা আজও মনে আছে।',
+    tl3_date:'রাত জাগা', tl3_text:'রাত জুড়ে তোর সাথে কথা বলা, ভোর হওয়ার কথা ভুলে যাওয়া।',
+    tl4_date:'আজ', tl4_text:'আজ, যখন তোকে ভালোবাসি — আর লুকানোর কিছু নেই।',
+    mem1:'রাত জুড়ে তোর সাথে কথা বলা — ঘুমের কথা ভুলে যাওয়া।',
+    mem2:'সকালে তোর প্রথম মেসেজটা দেখে দিন শুরু করা।',
+    mem3:'তোর প্রিয় গানগুলো শুনতে শুনতে তোকে মনে পড়া।',
+    mem4:'তোর হাসিটা দেখার জন্য সারাদিন অপেক্ষা করা।',
+    tag_night:'রাত', tag_morning:'সকাল', tag_song:'গান', tag_smile:'হাসি',
+    random_btn:'💫 একটি স্মৃতি মনে করো',
+    random_saved:['সেদিন তুই হঠাৎ করে ফোন করেছিলি — আমি সারা রাত হাসছিলাম।','তোর পাঠানো প্রথম "good morning" মেসেজটা আজও ভুলিনি।','একসাথে গান শুনতে শুনতে রাত কখন যে ভোর হয়ে গিয়েছিল, বুঝিনি।'],
+    cta:'আমাকে উত্তর দে 💌'
+  },
+  en: {
+    memory_eyebrow:'Our little universe', memory_title:'Little moments', memory_sub:'The moments that made me fall for you.',
+    tl1_date:'First day', tl1_text:'The day we first talked — everything changed from then.',
+    tl2_date:'First smile', tl2_text:'The smile your first message brought, I still remember it.',
+    tl3_date:'Late nights', tl3_text:'Talking to you all night, forgetting that dawn was coming.',
+    tl4_date:'Today', tl4_text:'Today, when I love you — and there is nothing left to hide.',
+    mem1:'Talking to you all night — forgetting about sleep.',
+    mem2:'Starting the day with your first message.',
+    mem3:'Listening to your favourite songs and thinking of you.',
+    mem4:'Waiting all day just to see your smile.',
+    tag_night:'Night', tag_morning:'Morning', tag_song:'Song', tag_smile:'Smile',
+    random_btn:'💫 Recall a memory',
+    random_saved:['That day you called me out of nowhere — I was smiling all night.','I still remember the first "good morning" message you sent.','We listened to songs together until night turned into dawn.'],
+    cta:'Give me your answer 💌'
+  },
+  hi: {
+    memory_eyebrow:'हमारी छोटी सी दुनिया', memory_title:'छोटी-छोटी यादें', memory_sub:'वे पल जिन्होंने मुझे तुमसे प्यार कराया।',
+    tl1_date:'पहला दिन', tl1_text:'जिस दिन पहली बार तुमसे बात हुई — उस दिन से सब बदल गया।',
+    tl2_date:'पहली मुस्कान', tl2_text:'तुम्हारे पहले संदेश से आई मुस्कान, वह आज भी याद है।',
+    tl3_date:'रात जागना', tl3_text:'रात भर तुमसे बात करना, सुबह होने का ख़्याल भूल जाना।',
+    tl4_date:'आज', tl4_text:'आज, जब मैं तुमसे प्यार करता हूँ — और छिपाने को कुछ नहीं बचा।',
+    mem1:'रात भर तुमसे बात करना — नींद की फ़िक्र भूल जाना।',
+    mem2:'सुबह तुम्हारा पहला संदेश देखकर दिन शुरू करना।',
+    mem3:'तुम्हारे पसंदीदा गाने सुनते हुए तुम्हें याद करना।',
+    mem4:'तुम्हारी मुस्कान देखने के लिए सारा दिन इंतज़ार करना।',
+    tag_night:'रात', tag_morning:'सुबह', tag_song:'गाना', tag_smile:'मुस्कान',
+    random_btn:'💫 एक याद ताज़ा करो',
+    random_saved:['उस दिन तुमने अचानक फोन किया — मैं पूरी रात मुस्कुरा रहा था।','तुम्हारा पहला "good morning" संदेश आज भी याद है।','हम साथ में गाने सुनते रहे, पता ही नहीं चला कब रात सुबह बन गई।'],
+    cta:'मुझे अपना जवाब दो 💌'
+  }
+};
+
+let currentMemLang='bn';
+function applyMemLang(lang){
+  currentMemLang=lang;
+  const t=memTranslations[lang]||memTranslations.bn;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(t[k])el.textContent=t[k];});
+  const out=document.getElementById('randomOutput');if(out)out.textContent='';
+}
+document.querySelectorAll('[data-lang]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('[data-lang]').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    applyMemLang(btn.dataset.lang);
+  });
+});
+
+document.getElementById('randomBtn').addEventListener('click',()=>{
+  const arr=memTranslations[currentMemLang].random_saved;
+  const out=document.getElementById('randomOutput');
+  out.textContent=arr[Math.floor(Math.random()*arr.length)];
+  out.classList.add('show');
+});
+
+const heartsBox=document.getElementById('hearts');
+const emojis=['💗','💖','💘','💞','🩷','❤️','✨'];
+for(let i=0;i<14;i++){
+  const h=document.createElement('div');
+  h.className='heart';h.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+  h.style.left=Math.random()*100+'%';
+  h.style.fontSize=(0.9+Math.random()*1.3)+'rem';
+  h.style.animationDuration=(9+Math.random()*10)+'s';
+  h.style.animationDelay=(Math.random()*12)+'s';
+  heartsBox.appendChild(h);
+}
+
+document.addEventListener('DOMContentLoaded',()=>applyMemLang('bn'));
+</script>
+</body>
+</html>

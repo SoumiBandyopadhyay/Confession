@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Imagine 💭</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-photo"></div>
+<div class="bg-overlay"></div>
+<div class="hearts" id="hearts"></div>
+
+<nav class="nav">
+  <div class="lang-switch">
+    <button data-lang="bn" class="active">বাংলা</button>
+    <button data-lang="en">English</button>
+    <button data-lang="hi">हिन्दी</button>
+  </div>
+  <div class="nav-links">
+    <a href="index.html" data-i18n="nav_home">Home</a>
+    <a href="pages.html" data-i18n="nav_pages">Pages</a>
+    <a href="memory.html" data-i18n="nav_memory">Memories</a>
+    <a href="imagine.html" data-i18n="nav_imagine">Imagine</a>
+  </div>
+</nav>
+
+<main class="stage">
+  <section class="card imagine-card">
+    <div class="eyebrow" data-i18n="img_eyebrow">Imagine something</div>
+    <h1 class="title"><span class="grad" data-i18n="img_title">কল্পনা কর...</span></h1>
+    <p class="letter img-sub" data-i18n="img_sub">একটা গান বা সায়েরি লেখ — আমি তা পড়ে মুগ্ধ হব।</p>
+
+    <div class="imagine-tabs">
+      <button class="tab active" data-type="song" data-i18n="tab_song">🎵 গান</button>
+      <button class="tab" data-type="poem" data-i18n="tab_poem">📝 সায়েরি</button>
+    </div>
+
+    <div class="form-group">
+      <textarea id="imagineInput" rows="5" placeholder="তোর কল্পনা লেখ..." data-i18n-placeholder="img_placeholder"></textarea>
+    </div>
+
+    <button class="btn btn-primary" id="sendBtn" data-i18n="img_send">📧 আমার ইমেলে পাঠা</button>
+
+    <div class="img-loading hidden" id="imgLoading">
+      <div class="spinner"></div>
+      <p data-i18n="img_loading">পাঠানো হচ্ছে...</p>
+    </div>
+
+    <div class="success" id="imgSuccess" style="display:none;">
+      <div class="success-emoji">🎉💌</div>
+      <h2 class="grad" data-i18n="img_success_title">পাঠিয়ে দেওয়া হয়েছে!</h2>
+      <p data-i18n="img_success_text">তোর লেখা আমার ইমেলে পৌঁছে যাবে।</p>
+      <button class="btn btn-ghost" id="againBtn" data-i18n="again_btn">আবার লেখ</button>
+    </div>
+
+    <p class="err" id="imgErr"></p>
+  </section>
+</main>
+
+<script src="script.js"></script>
+<script>
+const imgTranslations = {
+  bn: {
+    img_eyebrow:'কল্পনা কর', img_title:'কল্পনা কর...', img_sub:'একটা গান বা সায়েরি লেখ — আমি তা পড়ে মুগ্ধ হব।',
+    tab_song:'🎵 গান', tab_poem:'📝 সায়েরি', img_placeholder:'তোর কল্পনা লেখ...',
+    img_send:'📧 আমার ইমেলে পাঠা', img_loading:'পাঠানো হচ্ছে...',
+    img_success_title:'পাঠিয়ে দেওয়া হয়েছে!', img_success_text:'তোর লেখা আমার ইমেলে পৌঁছে যাবে।',
+    again_btn:'আবার লেখ', err_empty:'আগে কিছু লেখ।', err_send:'ইমেল পাঠানো যায়নি। আবার চেষ্টা কর।'
+  },
+  en: {
+    img_eyebrow:'Imagine something', img_title:'Imagine...', img_sub:'Write a song or a verse — I will be enchanted reading it.',
+    tab_song:'🎵 Song', tab_poem:'📝 Poetry', img_placeholder:'Write your imagination...',
+    img_send:'📧 Send to my email', img_loading:'Sending...',
+    img_success_title:'Sent!', img_success_text:'Your writing will reach my email.',
+    again_btn:'Write again', err_empty:'Please write something first.', err_send:'Could not send email. Try again.'
+  },
+  hi: {
+    img_eyebrow:'कुछ कल्पना करो', img_title:'कल्पना करो...', img_sub:'कोई गाना या शायरी लिखो — मैं उसे पढ़कर मुग्ध हो जाऊँगा।',
+    tab_song:'🎵 गाना', tab_poem:'📝 शायरी', img_placeholder:'अपनी कल्पना लिखो...',
+    img_send:'📧 मेरे ईमेल पर भेजो', img_loading:'भेजा जा रहा है...',
+    img_success_title:'भेज दिया गया!', img_success_text:'तुम्हारी लिखावट मेरे ईमेल पर पहुँच जाएगी।',
+    again_btn:'फिर से लिखो', err_empty:'पहले कुछ लिखो।', err_send:'ईमेल नहीं भेजा जा सका। फिर कोशिश करो।'
+  }
+};
+
+let currentImgLang='bn',selectedType='song';
+function applyImgLang(lang){
+  currentImgLang=lang;
+  const t=imgTranslations[lang]||imgTranslations.bn;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(t[k])el.textContent=t[k];});
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{const k=el.dataset.i18nPlaceholder;if(t[k])el.placeholder=t[k];});
+  const err=document.getElementById('imgErr');if(err)err.textContent='';
+}
+document.querySelectorAll('[data-lang]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('[data-lang]').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    applyImgLang(btn.dataset.lang);
+  });
+});
+
+document.querySelectorAll('.imagine-tabs .tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.imagine-tabs .tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');selectedType=tab.dataset.type;
+  });
+});
+
+const sendBtn=document.getElementById('sendBtn'),imagineInput=document.getElementById('imagineInput');
+const imgLoading=document.getElementById('imgLoading'),imgSuccess=document.getElementById('imgSuccess');
+const imgErr=document.getElementById('imgErr'),againBtn=document.getElementById('againBtn');
+
+sendBtn.addEventListener('click',async()=>{
+  const text=imagineInput.value.trim();
+  imgErr.textContent='';imgSuccess.style.display='none';
+  if(!text){imgErr.textContent=imgTranslations[currentImgLang].err_empty;return;}
+  imgLoading.classList.remove('hidden');sendBtn.disabled=true;
+  try{
+    const res=await fetch('https://formspree.io/f/mvkrwzww',{
+      method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({type:selectedType==='song'?'Song':'Poetry',imagination:text,_subject:'💭 New Imagination from Website'})
+    });
+    if(!res.ok)throw new Error('error');
+    imagineInput.value='';imgSuccess.style.display='block';
+  }catch(err){imgErr.textContent=imgTranslations[currentImgLang].err_send;}
+  finally{imgLoading.classList.add('hidden');sendBtn.disabled=false;}
+});
+
+againBtn.addEventListener('click',()=>{imgSuccess.style.display='none';imgErr.textContent='';imagineInput.focus();});
+
+const heartsBox=document.getElementById('hearts');
+const emojis=['💗','💖','💘','💞','🩷','❤️','✨'];
+for(let i=0;i<14;i++){
+  const h=document.createElement('div');
+  h.className='heart';h.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+  h.style.left=Math.random()*100+'%';
+  h.style.fontSize=(0.9+Math.random()*1.3)+'rem';
+  h.style.animationDuration=(9+Math.random()*10)+'s';
+  h.style.animationDelay=(Math.random()*12)+'s';
+  heartsBox.appendChild(h);
+}
+
+document.addEventListener('DOMContentLoaded',()=>applyImgLang('bn'));
+</script>
+</body>
+</html>
